@@ -1,0 +1,2091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LiquiFi | Loans Made Simple</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --bg-subtle: #ffffff;
+      --card-bg: #ffffff;
+      --text-main: #1f2937;
+      --text-muted: #6b7280;
+      --footer-bg: #1a3683;
+      --border-light: #e2e8f0;
+      --border-subtle: #f1f5f9;
+      --shadow-soft: 0 6px 15px rgba(37,99,235,0.08);
+      --shadow: 0 12px 25px rgba(0,0,0,0.12);
+      --bg:#eef3f9;
+      --text:#0f172a;
+      --muted:#64748b;
+      --line:#e2e8f0;
+      --blue:#2563eb;
+      --blueSoft:#eff6ff;
+      --orange1:#fb923c;
+      --orange2:#f59e0b;
+      --shadow:0 14px 40px rgba(15,23,42,.07);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+      
+
+    .container { max-width: 1100px; margin: auto; padding: 0 20px; }
+
+    .header-wrap {
+      background: radial-gradient(circle at top right, #f0f9ff 0%, #ffffff 70%, #f0f9ff 100%);
+      color: var(--primary);
+      padding-bottom: 90px;
+      position: relative;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 0;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      gap: 12px;
+    }
+
+    .logo-img-box {
+      width: 38px;
+      height: 38px;
+      border: 3px solid #2563eb;
+      border-radius: 8px;
+      position: relative;
+      flex-shrink: 0;
+      background: white;
+    }
+
+    .logo-img-box::after {
+      content: '';
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      background: #2563eb;
+      top: -5px;
+      right: -5px;
+      border-radius: 4px;
+      box-shadow: 0 4px 10px rgba(37,99,235,0.3);
+    }
+
+    .logo-text { display: flex; flex-direction: column; line-height: 1; }
+    .logo-text .brand-name {
+      font-size: 26px;
+      font-weight: 800;
+      color: #1e40af;
+    }
+    .logo-text .tagline {
+      font-size: 11px;
+      font-weight: 600;
+      color: #2563eb;
+      letter-spacing: 1px;
+      margin-top: 3px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #64748b;
+      font-weight: 600;
+      font-size: 14px;
+      transition: 0.2s;
+    }
+
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+
+    .nav-divider {
+      border: 0;
+      border-top: 1px solid #e2e8f0;
+      margin-bottom: 18px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.95fr;
+      gap: 40px;
+      align-items: center;
+      padding-top: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(34px, 5vw, 52px);
+      font-weight: 800;
+      letter-spacing: -0.9px;
+      line-height: 1.08;
+      margin-bottom: 18px;
+      color: var(--primary);
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+      background: linear-gradient(180deg, #beeaff, #eff6ff);
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 17px;
+      margin-bottom: 30px;
+      max-width: 560px;
+    }
+
+    .confidence-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(37, 99, 235, 0.06);
+      color: #2563eb;
+      padding: 6px 14px;
+      border-radius: 24px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      border: 1px solid #bfdbfe;
+    }
+
+    .hero.cta-row {
+      margin-top: 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: var(--accent);
+      color: white;
+      padding: 14px 28px;
+      border-radius: 12px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 15px;
+      letter-spacing: 0.2px;
+      gap: 8px;
+    }
+
+    .btn:hover {
+      background: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .btn-sm {
+      padding: 10px 18px;
+      font-size: 13px;
+      border-radius: 10px;
+    }
+
+    .glass-card{
+      background:rgba(255,255,255,0.96);
+      backdrop-filter:blur(16px);
+      border:1px solid rgba(226,232,240,.8);
+      box-shadow:var(--shadow);
+    }
+    .curved-rect{
+      border-radius:26px;
+    }
+    .tab-underline{
+      position:absolute; left:0; right:0; bottom:-1px; height:2.5px; border-radius:999px;
+      background:linear-gradient(90deg,#2563eb,#3b82f6);
+    }
+    .loan-btn-active{
+      background-color:#eff6ff !important;
+      border-color:#2563eb !important;
+      color:#1d4ed8 !important;
+      box-shadow:0 4px 12px rgba(37,99,235,.08);
+    }
+    .chip-active{
+      background-color:#2563eb !important;
+      color:#ffffff !important;
+      border-color:#2563eb !important;
+      box-shadow:0 4px 12px rgba(37,99,235,.2);
+    }
+    .cta-btn{
+      background:linear-gradient(135deg,#4f46e5,#2563eb);
+      box-shadow:0 4px 14px rgba(37,99,235,.3);
+      transition:all .2s ease;
+    }
+    .cta-btn:hover:not(:disabled){
+      transform:translateY(-1px);
+      box-shadow:0 6px 20px rgba(37,99,235,.4);
+      filter:brightness(1.05);
+    }
+    .step-node.active{
+      background-color:#2563eb !important;
+      color:#ffffff !important;
+      border-color:#2563eb !important;
+      box-shadow:0 0 0 4px rgba(37,99,235,.15);
+    }
+    .step-node.completed{
+      background-color:#10b981 !important;
+      color:#ffffff !important;
+      border-color:#10b981 !important;
+    }
+    .field-focus:focus{
+      outline:none;
+      border-color:#2563eb;
+      box-shadow:0 0 0 4px rgba(37,99,235,.10);
+    }
+    .soft-panel{
+      background:#f8fafc;
+      border:1px solid #e8eef7;
+    }
+    .error-text{
+      color:#dc2626;
+      font-size:12px;
+      margin-top:6px;
+      display:none;
+    }
+    .error-border{
+      border-color:#dc2626 !important;
+      box-shadow:0 0 0 4px rgba(220,38,38,.08) !important;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-top: -40px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .card {
+      background: var(--card-bg);
+      padding: 26px 16px 20px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid #f0f9ff;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 32px rgba(37,99,235,0.12);
+    }
+
+    .card i {
+      font-size: 26px;
+      color: var(--accent);
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .card h4 {
+      font-size: 15px;
+      font-weight: 600;
+      color: #1e40af;
+    }
+
+    section { padding: 60px 0; }
+
+    h2 {
+      font-size: clamp(26px, 4vw, 34px);
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    .product-card {
+      background: #fff;
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .product-card i {
+      font-size: 28px;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .product-card h3 {
+      color: var(--primary);
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .product-card p {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    .product-card ul {
+      list-style: none;
+      margin-bottom: 18px;
+    }
+
+    .product-card li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin-bottom: 10px;
+      font-size: 14px;
+      color: var(--text-main);
+    }
+
+    .product-card li i {
+      font-size: 14px;
+      margin: 0;
+      color: var(--accent);
+      margin-top: 4px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px;
+      align-items: center;
+    }
+
+    .info-list { list-style: none; }
+
+    .info-list li {
+      margin-bottom: 15px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-weight: 600;
+      color: var(--text-main);
+      font-size: 15px;
+    }
+
+    .info-list li i {
+      background: var(--accent-soft);
+      padding: 10px;
+      border-radius: 50%;
+      color: var(--accent);
+      flex-shrink: 0;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      margin-top: 30px;
+    }
+
+    .step-card {
+      text-align: center;
+      padding: 22px 18px 18px;
+      background: var(--card-bg);
+      border-radius: 16px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .step-num {
+      width: 44px;
+      height: 44px;
+      background: var(--accent);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 15px;
+      font-weight: 800;
+      font-size: 18px;
+      box-shadow: 0 6px 12px rgba(37,99,235,0.2);
+    }
+
+    .step-card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #1e40af;
+      margin-bottom: 10px;
+    }
+
+    .step-card p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .feature-strip {
+      background: linear-gradient(135deg, #f0f9ff 0%, #ffffff 100%);
+      border-top: 1px solid #e0f2fe;
+      border-bottom: 1px solid #e0f2fe;
+    }
+
+    .feature-strip .grid-4 {
+      margin-top: 0;
+    }
+
+    .trust-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 24px;
+      padding: 28px;
+    }
+
+    .trust-box p {
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .pill {
+      padding: 8px 12px;
+      background: #eff6ff;
+      color: #1e40af;
+      border: 1px solid #bfdbfe;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .love-section {
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+      text-align: center;
+      padding: 80px 0;
+    }
+
+    .stars {
+      font-size: 28px;
+      color: #fbbf24;
+      margin: 20px 0;
+      font-weight: 700;
+    }
+
+    .bottom-divider {
+      background: #f8fafc;
+      padding: 40px 0;
+      margin: 40px 0;
+    }
+
+    footer {
+      background: var(--footer-bg);
+      color: #ffffff;
+      padding: 60px 0 30px;
+      font-size: 14px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 40px;
+      padding-bottom: 40px;
+    }
+
+    .footer-brand .logo-text-footer {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: white;
+    }
+
+    .footer-brand .logo-square {
+      width: 30px;
+      height: 30px;
+      background: #2563eb;
+      border-radius: 6px;
+      box-shadow: 0 4px 10px rgba(37,99,235,0.25);
+    }
+
+    .footer-column h4 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: #e0f2ff;
+    }
+
+    .footer-links { list-style: none; }
+    .footer-links li { margin-bottom: 12px; }
+
+    .footer-links a {
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .footer-links a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      backdrop-filter: blur(4px);
+      padding: 20px;
+    }
+
+    .modal-box {
+      background: white;
+      width: 100%;
+      max-width: 520px;
+      padding: 32px;
+      border-radius: 24px;
+      position: relative;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-top: 6px solid var(--accent);
+      box-shadow: 0 20px 60px rgba(15,23,42,0.25);
+    }
+
+    .modal-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .modal-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .form-group { margin-bottom: 16px; text-align: left; }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 10px;
+      font-size: 14px;
+      color: var(--text-main);
+    }
+      .section-heading {
+      text-align: center;
+      margin-bottom: 40px; 
+      width: 100%;         
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px;
+      border-radius: 8px;
+      transition: background 0.2s;
+    }
+    .hamburger:hover { background: rgba(37,99,235,0.08); }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2.5px;
+      background: var(--primary);
+      border-radius: 2px;
+      transition: 0.3s;
+    }
+    .hamburger.active span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+
+    @media (max-width: 768px) {
+      .hamburger { display: flex; }
+      nav { flex-wrap: wrap; align-items: center; }
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        background: white;
+        border-radius: 12px;
+        padding: 10px;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+        border: 1px solid #e2e8f0;
+        margin-top: 4px;
+        gap: 2px;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a {
+        padding: 10px 14px;
+        border-radius: 8px;
+        font-size: 15px;
+      }
+      .nav-links a:hover { background: #eff6ff; }
+      .nav-links .btn { width: 100%; margin-top: 4px; justify-content: center; }
+      .hero, .form-row { grid-template-columns: 1fr; }
+      .header-wrap { padding-bottom: 40px; }
+      .hero p { max-width: 100%; }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); margin-top: 20px; }
+      section { padding: 40px 0; }
+    }
+      /* FLOATING BUTTON */
+
+#ai-button{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  width:65px;
+  height:65px;
+  border-radius:50%;
+  background:#2563eb;
+  color:white;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:30px;
+  cursor:pointer;
+  z-index:999999;
+  box-shadow:0 8px 25px rgba(37,99,235,0.4);
+  transition:0.3s;
+}
+
+#ai-button:hover{
+  transform:scale(1.1);
+}
+
+/* CHAT WINDOW */
+
+#ai-chat{
+  position:fixed;
+  bottom:95px;
+  right:20px;
+  width:350px;
+  height:500px;
+  background:white;
+  border-radius:22px;
+  overflow:hidden;
+  display:none;
+  flex-direction:column;
+  z-index:999999;
+  box-shadow:0 10px 35px rgba(0,0,0,0.2);
+  border:1px solid #e5e7eb;
+}
+
+/* HEADER */
+
+#ai-header{
+  background:#0f172a;
+  color:white;
+  padding:16px;
+  font-size:16px;
+  font-weight:600;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+#close-chat{
+  cursor:pointer;
+  font-size:14px;
+}
+
+/* MESSAGES */
+
+#messages{
+  flex:1;
+  overflow-y:auto;
+  padding:15px;
+  background:#f8fafc;
+}
+
+.message{
+  margin-bottom:12px;
+  padding:12px;
+  border-radius:14px;
+  max-width:85%;
+  line-height:1.5;
+  font-size:14px;
+}
+
+.user{
+  background:#2563eb;
+  color:white;
+  margin-left:auto;
+}
+
+.bot{
+  background:white;
+  border:1px solid #e2e8f0;
+  color:#0f172a;
+}
+
+/* INPUT AREA */
+
+#input-area{
+  display:flex;
+  border-top:1px solid #e5e7eb;
+  background:white;
+}
+
+#user-input{
+  flex:1;
+  border:none;
+  outline:none;
+  padding:14px;
+  font-size:14px;
+}
+
+#input-area button{
+  border:none;
+  background:#2563eb;
+  color:white;
+  padding:0 20px;
+  cursor:pointer;
+  font-weight:600;
+}
+
+/* MOBILE */
+
+@media(max-width:480px){
+
+  #ai-chat{
+    width:95%;
+    right:2.5%;
+    height:75vh;
+  }
+
+}
+  </style>
+</head>
+<body>
+
+<div class="header-wrap">
+  <div class="container">
+    <nav>
+      <a href="index.html" class="logo-container">
+        <div class="logo-img-box"></div>
+        <div class="logo-text">
+          <span class="brand-name">LiquiFin</span>
+          <span class="tagline">Loan Simplified</span>
+        </div>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-links">
+        <a class="active" href="index.html">Home</a>
+        <a href="dpcibilfix.html">CIBIL Fix</a>
+        <a href="dppersonalloan.html">Personal Loan</a>
+        <a href="dpbusinessloan.html">Business Loan</a>
+        <a href="dpprocess.html">Our Process</a>
+        <button class="btn open-modal btn-sm">Apply Now</button>
+      </div>
+    </nav>
+    <hr class="nav-divider">
+
+    <div class="hero">
+      <div>
+        <div class="confidence-badge"><i class="fa-solid fa-shield-halved"></i> Trusted & RBI‑aligned Partners</div>
+        <h1>Loans Made Simple for<p>
+            
+        </p> <span>People</span> and <p>
+            
+        </p><span>Businesses</span></h1>
+        <p>Compare personal loans, business loans, and credit repair support in one place. Get faster guidance, better lender matching, and a smoother borrowing journey.</p>
+        <div class="hero cta-row">
+          <button class="btn open-modal">Get Started <i class="fa-solid fa-arrow-right"></i></button>
+          <a class="btn btn-sm" href="#products" style="background:#eff6ff; color:#1e3a8a; border:1px solid #bfdbfe;">Explore Products</a>
+        </div>
+      </div>
+
+     <body class="min-h-screen text-slate-900 antialiased flex items-center justify-center p-3 sm:p-4 lg:p-6">
+
+  <main class="w-full max-w-[760px]">
+    <section class="glass-card curved-rect p-4 sm:p-5 lg:p-6 mx-auto">
+
+      <div class="border-b border-slate-200">
+        <div class="flex gap-6 sm:gap-8 overflow-x-auto">
+          <button id="tabApply" type="button" class="relative pb-4 text-sm sm:text-base font-semibold text-slate-900 focus:outline-none transition-colors whitespace-nowrap">
+            Apply for Loan
+            <span id="applyUnderline" class="tab-underline"></span>
+          </button>
+          <button id="tabCibil" type="button" class="relative pb-4 text-sm sm:text-base font-medium text-slate-400 hover:text-slate-600 focus:outline-none transition-colors whitespace-nowrap">
+            CIBIL Fix
+            <span id="cibilUnderline" class="tab-underline hidden"></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-5 sm:mt-6">
+        <div id="loanFlowContainer" class="block">
+          <div class="mb-5 sm:mb-6">
+            <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">Check Loan Eligibility</h2>
+            <p class="mt-1 text-sm text-slate-500">Takes only 2 minutes • No impact on your credit score</p>
+          </div>
+
+          <div class="mb-5 sm:mb-6 soft-panel rounded-2xl p-3 sm:p-4">
+            <div class="flex items-start">
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center">
+                  <div id="stepNode1" class="step-node active flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold bg-white border border-slate-200">1</div>
+                  <div class="h-px bg-slate-200 flex-1 mx-2"></div>
+                </div>
+                <div id="stepLabel1" class="mt-2 text-center text-[11px] sm:text-xs font-semibold text-blue-600">Details</div>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center">
+                  <div id="stepNode2" class="step-node flex h-7 w-7 items-center justify-center rounded-full bg-white border border-slate-200 text-slate-400 text-xs font-bold">2</div>
+                  <div class="h-px bg-slate-200 flex-1 mx-2"></div>
+                </div>
+                <div id="stepLabel2" class="mt-2 text-center text-[11px] sm:text-xs font-medium text-slate-400">Identity</div>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center">
+                  <div id="stepNode3" class="step-node flex h-7 w-7 items-center justify-center rounded-full bg-white border border-slate-200 text-slate-400 text-xs font-bold">3</div>
+                </div>
+                <div id="stepLabel3" class="mt-2 text-center text-[11px] sm:text-xs font-medium text-slate-400">Income</div>
+              </div>
+            </div>
+          </div>
+
+          <form id="loanForm" onsubmit="return false;" novalidate>
+            <div id="loanStep1Panel" class="space-y-5">
+              <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-3">Select Loan Product</label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <button type="button" class="loan-type-btn text-left p-4 rounded-2xl border border-slate-200 bg-white text-sm text-slate-700 hover:border-slate-300 hover:bg-slate-50 transition-all duration-200 loan-btn-active" data-value="Personal Loan">
+                    <span class="block font-semibold">Personal Loan</span>
+                    <span class="text-xs text-slate-400 font-normal mt-0.5 block">Instant Approval</span>
+                  </button>
+                  <button type="button" class="loan-type-btn text-left p-4 rounded-2xl border border-slate-200 bg-white text-sm text-slate-700 hover:border-slate-300 hover:bg-slate-50 transition-all duration-200" data-value="Home Loan">
+                    <span class="block font-semibold">Home Loan</span>
+                    <span class="text-xs text-slate-400 font-normal mt-0.5 block">Lowest ROI</span>
+                  </button>
+                  <button type="button" class="loan-type-btn text-left p-4 rounded-2xl border border-slate-200 bg-white text-sm text-slate-700 hover:border-slate-300 hover:bg-slate-50 transition-all duration-200" data-value="Business Loan">
+                    <span class="block font-semibold">Business Loan</span>
+                    <span class="text-xs text-slate-400 font-normal mt-0.5 block">Unsecured</span>
+                  </button>
+                  <button type="button" class="loan-type-btn text-left p-4 rounded-2xl border border-slate-200 bg-white text-sm text-slate-700 hover:border-slate-300 hover:bg-slate-50 transition-all duration-200" data-value="Car Loan">
+                    <span class="block font-semibold">Car Loan</span>
+                    <span class="text-xs text-slate-400 font-normal mt-0.5 block">Up to 100% value</span>
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-3">Required Funding Amount</label>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" class="amount-chip-btn rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 transition-all chip-active" data-value="₹1 Lakh">₹1 Lakh</button>
+                  <button type="button" class="amount-chip-btn rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 transition-all" data-value="₹5 Lakh">₹5 Lakh</button>
+                  <button type="button" class="amount-chip-btn rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 transition-all" data-value="₹10 Lakh">₹10 Lakh</button>
+                  <button type="button" class="amount-chip-btn rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 transition-all" data-value="₹25 Lakh">₹25 Lakh</button>
+                  <button type="button" class="amount-chip-btn rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 transition-all" data-value="₹50 Lakh+">₹50 Lakh+</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="loanStep2Panel" class="space-y-5 hidden">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="fullName" class="mb-2 block text-sm font-semibold text-slate-700">Full Name</label>
+                  <input id="fullName" required minlength="3" class="field-focus w-full h-12 px-4 rounded-xl border border-slate-200 bg-white text-[15px] transition-all" type="text" placeholder="John Doe">
+                  <div id="fullNameError" class="error-text">Enter a valid full name.</div>
+                </div>
+                <div>
+                  <label for="email" class="mb-2 block text-sm font-semibold text-slate-700">Email Address</label>
+                  <input id="email" type="email" required class="field-focus w-full h-12 px-4 rounded-xl border border-slate-200 bg-white text-[15px] transition-all" placeholder="john@example.com">
+                  <div id="emailError" class="error-text">Enter a valid email address.</div>
+                </div>
+                <div>
+                  <label for="panNumber" class="mb-2 block text-sm font-semibold text-slate-700">PAN Number</label>
+                  <input id="panNumber" required maxlength="10" class="field-focus w-full h-12 px-4 rounded-xl border border-slate-200 bg-white text-[15px] transition-all uppercase" type="text" placeholder="ABCDE1234F">
+                  <div id="panError" class="error-text">Enter a valid PAN number.</div>
+                </div>
+                <div>
+                  <label for="location" class="mb-2 block text-sm font-semibold text-slate-700">Location</label>
+                  <input id="location" required minlength="2" class="field-focus w-full h-12 px-4 rounded-xl border border-slate-200 bg-white text-[15px] transition-all" type="text" placeholder="Mangaluru">
+                  <div id="locationError" class="error-text">Enter your location.</div>
+                </div>
+              </div>
+
+              <div>
+                <label for="mobile" class="mb-2 block text-sm font-semibold text-slate-700">Primary Mobile Number</label>
+                <div class="flex h-12 overflow-hidden rounded-xl border border-slate-200 bg-white focus-within:border-blue-500 focus-within:ring-4 focus-within:ring-blue-500/10 transition-all">
+                  <div class="flex items-center border-r border-slate-200 bg-slate-50 px-4 text-sm font-semibold text-slate-500">+91</div>
+                  <input id="mobile" required class="w-full bg-transparent px-4 text-[15px] text-slate-900 focus:outline-none placeholder:text-slate-400" type="tel" inputmode="numeric" maxlength="10" placeholder="Enter 10-digit mobile">
+                </div>
+                <div id="mobileError" class="error-text">Enter a valid 10-digit mobile number.</div>
+              </div>
+            </div>
+
+            <div id="loanStep3Panel" class="space-y-5 hidden">
+              <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-3">Employment Status</label>
+                <div class="grid grid-cols-2 gap-3">
+                  <button type="button" class="emp-type-btn p-3 text-center font-medium border border-slate-200 bg-white rounded-xl text-sm transition-all text-slate-700 hover:bg-slate-50" data-value="Salaried">Salaried</button>
+                  <button type="button" class="emp-type-btn p-3 text-center font-medium border border-slate-200 bg-white rounded-xl text-sm transition-all text-slate-700 hover:bg-slate-50" data-value="Self-Employed">Self Employed</button>
+                </div>
+                <div id="employmentError" class="error-text">Please select employment status.</div>
+              </div>
+              <div>
+                <label for="monthlyIncome" class="mb-2 block text-sm font-semibold text-slate-700">Net Monthly In-hand Income (₹)</label>
+                <input id="monthlyIncome" required class="field-focus w-full h-12 px-4 rounded-xl border border-slate-200 bg-white text-[15px] transition-all" type="text" placeholder="e.g. 50000">
+                <div id="incomeError" class="error-text">Enter a valid monthly income.</div>
+              </div>
+              <div class="flex items-start gap-2.5 pt-1">
+                <input id="termsAgreed" type="checkbox" class="mt-1 h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500/30">
+                <label for="termsAgreed" class="text-xs leading-normal text-slate-500">I explicitly authorize partners to pull credit information from bureaus for profiling verification.</label>
+              </div>
+              <div id="termsError" class="error-text">Please agree to the consent checkbox.</div>
+            </div>
+
+            <div class="mt-7 flex gap-3">
+              <button id="prevBtn" type="button" class="hidden w-1/3 h-12 border border-slate-200 bg-white font-semibold text-slate-600 rounded-2xl hover:bg-slate-50 active:scale-95 transition-all text-sm">
+                ← Back
+              </button>
+              <button id="nextBtn" type="button" class="cta-btn flex-1 h-12 flex items-center justify-center rounded-2xl text-[15px] font-bold text-white">
+                Next Step →
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div id="cibilFlowContainer" class="hidden">
+          <div class="mb-5 sm:mb-6">
+            <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">Resolve Bureau Discrepancies</h2>
+            <p class="mt-1 text-sm text-slate-500">Correct tracking flags, remove bad settlement markers, and protect your credit score ratings.</p>
+          </div>
+
+          <form id="cibilForm" onsubmit="return false;" novalidate class="space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="cibilName" class="mb-2 block text-sm font-semibold text-slate-700">Legal Name</label>
+                <input id="cibilName" required minlength="3" class="field-focus w-full h-12 px-4 rounded-xl border border-slate-200 bg-white text-[15px] transition-all" type="text" placeholder="Your name matching documentation">
+                <div id="cibilNameError" class="error-text">Enter a valid legal name.</div>
+              </div>
+              <div>
+                <label for="cibilEmail" class="mb-2 block text-sm font-semibold text-slate-700">Email Address</label>
+                <input id="cibilEmail" type="email" required class="field-focus w-full h-12 px-4 rounded-xl border border-slate-200 bg-white text-[15px] transition-all" placeholder="john@example.com">
+                <div id="cibilEmailError" class="error-text">Enter a valid email address.</div>
+              </div>
+              <div>
+                <label for="cibilPan" class="mb-2 block text-sm font-semibold text-slate-700">PAN Number</label>
+                <input id="cibilPan" required maxlength="10" class="field-focus w-full h-12 px-4 rounded-xl border border-slate-200 bg-white text-[15px] transition-all uppercase" type="text" placeholder="ABCDE1234F">
+                <div id="cibilPanError" class="error-text">Enter a valid PAN number.</div>
+              </div>
+              <div>
+                <label for="cibilLocation" class="mb-2 block text-sm font-semibold text-slate-700">Location</label>
+                <input id="cibilLocation" required minlength="2" class="field-focus w-full h-12 px-4 rounded-xl border border-slate-200 bg-white text-[15px] transition-all" type="text" placeholder="Mangaluru">
+                <div id="cibilLocationError" class="error-text">Enter your location.</div>
+              </div>
+            </div>
+
+            <div>
+              <label for="cibilMobile" class="mb-2 block text-sm font-semibold text-slate-700">Registered Contact Mobile</label>
+              <div class="flex h-12 overflow-hidden rounded-xl border border-slate-200 bg-white focus-within:border-blue-500 focus-within:ring-4 focus-within:ring-blue-500/10 transition-all">
+                <div class="flex items-center border-r border-slate-200 bg-slate-50 px-4 text-sm font-semibold text-slate-500">+91</div>
+                <input id="cibilMobile" required class="w-full bg-transparent px-4 text-[15px] text-slate-900 focus:outline-none" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit primary contact">
+              </div>
+              <div id="cibilMobileError" class="error-text">Enter a valid 10-digit mobile number.</div>
+            </div>
+
+            <div>
+              <label for="cibilIssueType" class="mb-2 block text-sm font-semibold text-slate-700">Primary Credit Score Issue Profile</label>
+              <select id="cibilIssueType" class="field-focus w-full h-12 px-4 rounded-xl border border-slate-200 bg-white text-[15px] transition-all text-slate-700">
+                <option value="">Select issue type</option>
+                <option value="Delayed Settlement Flag">Incorrect Delayed Settlement Markers</option>
+                <option value="Inaccurate Active Account">Identity Theft / Accounts I Don't Recognize</option>
+                <option value="Overdue Imbalance Update">Paid Off Loans Still Showing Overdue Balances</option>
+                <option value="General Score Enhancement">Low Credit Score Boost Strategy Blueprint</option>
+              </select>
+              <div id="cibilIssueError" class="error-text">Please select an issue type.</div>
+            </div>
+
+            <button id="cibilSubmitBtn" type="button" class="cta-btn w-full h-12 flex items-center justify-center rounded-2xl text-[15px] font-bold text-white mt-2">
+              Initiate Free Credit Audit Profile
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-center gap-2 text-center text-[11px] font-medium text-slate-400">
+        <span>🛡️</span>
+        <span>256-bit SSL Encrypted | Your data is 100% secure</span>
+      </div>
+    </section>
+  </main>
+
+<div class="container grid-4 feature-strip">
+  <div class="card">
+    <i class="fa-solid fa-bolt-lightning"></i>
+    <h4>Instant Offers</h4>
+  </div>
+  <div class="card">
+    <i class="fa-solid fa-file-shield"></i>
+    <h4>Paperless Process</h4>
+  </div>
+  <div class="card">
+    <i class="fa-solid fa-building-columns"></i>
+    <h4>Multiple Lenders</h4>
+  </div>
+  <div class="card">
+    <i class="fa-solid fa-handshake"></i>
+    <h4>Expert Guidance</h4>
+  </div>
+</div>
+
+<section id="products" class="container">
+<br>
+  <h2>Our Products</h2>
+  <p style="color:var(--text-muted); max-width:700px;">Choose the product that fits your current need, whether that is a personal expense, business expansion, or fixing your credit profile first.</p>
+
+  <div class="grid-3">
+    <div class="product-card">
+      <i class="fa-solid fa-user"></i>
+      <h3>Personal Loan</h3>
+      <p>Quick funds for weddings, medical needs, travel, education, or debt consolidation.</p>
+      <ul>
+        <li><i class="fa-solid fa-circle-check"></i> Up to ₹40 Lakhs</li>
+        <li><i class="fa-solid fa-circle-check"></i> Zero collateral</li>
+        <li><i class="fa-solid fa-circle-check"></i> Fast digital approval</li>
+      </ul>
+      <a href="dppersonalloan.html" class="btn btn-sm">View Page</a>
+    </div>
+
+    <div class="product-card">
+      <i class="fa-solid fa-briefcase"></i>
+      <h3>Business Loan</h3>
+      <p>Financing for working capital, expansion, machinery, inventory, and MSME growth.</p>
+      <ul>
+        <li><i class="fa-solid fa-circle-check"></i> Up to ₹10 Crore</li>
+        <li><i class="fa-solid fa-circle-check"></i> Flexible repayment</li>
+        <li><i class="fa-solid fa-circle-check"></i> Business-focused matching</li>
+      </ul>
+      <a href="dpbusinessloan.html" class="btn btn-sm">View Page</a>
+    </div>
+
+    <div class="product-card">
+      <i class="fa-solid fa-shield-heart"></i>
+      <h3>CIBIL Fix</h3>
+      <p>Understand your report, identify errors, and improve your approval chances before applying.</p>
+      <ul>
+        <li><i class="fa-solid fa-circle-check"></i> Credit report review</li>
+        <li><i class="fa-solid fa-circle-check"></i> Dispute guidance</li>
+        <li><i class="fa-solid fa-circle-check"></i> Score improvement tips</li>
+      </ul>
+      <a href="dpcibilfix.html" class="btn btn-sm">View Page</a>
+    </div>
+  </div>
+</section>
+
+<section style="background:#f9fafb;">
+  <div class="container grid-2">
+    <div>
+      <h2>How LiquiFi Works</h2>
+      <ul class="info-list">
+        <li><i class="fa-solid fa-1"></i> Choose the loan or credit service you need.</li>
+        <li><i class="fa-solid fa-2"></i> Submit your basic details through a simple form.</li>
+        <li><i class="fa-solid fa-3"></i> Get matched with suitable partner lenders or guidance.</li>
+        <li><i class="fa-solid fa-4"></i> Track your application or next steps quickly.</li>
+          
+          <p>Once the submission of your Eligibility form, our associates will reach you within an hour or else after submission of your form you can contact us</p>
+      </ul>
+    </div>
+    <div class="trust-box">
+      <h2>Built for trust</h2>
+      <p>LiquiFi is designed to simplify the borrowing journey by helping users compare loan options, check eligibility, improve credit awareness, and connect with trusted financial partners through a fast, transparent, and fully digital experience. From personal loans and business funding to credit guidance and financial tools, our platform focuses on clarity, security, and convenience so users can make confident financial decisions without confusion or hidden complexities.</p>
+      <div class="pill-row">
+        <span class="pill">Fast approvals</span>
+        <span class="pill">Digital onboarding</span>
+        <span class="pill">RBI-aligned partners</span>
+        <span class="pill">Credit help</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2 class="section-heading">Simple Process</h2>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <h3>Pick a Product</h3>
+        <p>Start with personal loan, business loan, or CIBIL support based on your need.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <h3>Share Details</h3>
+        <p>Fill out the form with your contact and financial information in minutes.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <h3>Get Matched</h3>
+        <p>We route your request to the right lenders or support flow.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="love-section">
+  <div class="container">
+    <h2>Trusted by 50,000+ Users</h2>
+    <p>People use LiquiFi to compare loan options and get faster guidance.</p>
+    <div class="stars">★★★★★</div>
+    <p style="font-size:15px; max-width:600px; margin:16px auto; color:var(--text-main); font-weight:600;">
+      "The homepage made it easy to choose the right service and apply in one go."
+    </p>
+    <p style="font-size:14px; color:var(--text-muted);"><strong>– Priya S., Bengaluru</strong></p>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo-text-footer">
+          <div class="logo-square"></div> LiquiFi
+        </div>
+        <p style="color: rgba(255,255,255,0.7); line-height: 1.6;">
+          A simple financial marketplace for personal loans, business loans, and CIBIL guidance.
+        </p>
+      </div>
+      <div class="footer-column">
+        <h4>Products</h4>
+        <ul class="footer-links">
+          <li><a href="dppersonalloan.html">Personal Loan</a></li>
+          <li><a href="dpbusinessloan.html">Business Loan</a></li>
+          <li><a href="dpcibilfix.html">CIBIL Fix</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>Support</h4>
+        <ul class="footer-links">
+          <li><a href="dpemicalculator.html"><i class="fa-solid fa-calculator"></i> EMI Calculator</a></li>
+          <li><a href="#"><i class="fa-solid fa-comments"></i> Live Chat</a></li>
+          <li><a href="#"><i class="fa-solid fa-book"></i> Help Center</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>Contact</h4>
+        <ul class="footer-links">
+          <li style="display:flex; gap:10px; align-items:flex-start;"><i class="fa-solid fa-envelope"></i> hello@liquifi.com</li>
+          <li style="display:flex; gap:10px; align-items:flex-start;"><i class="fa-solid fa-phone"></i> +91 99400 17511</li>
+          <li style="display:flex; gap:10px;"><i class="fa-solid fa-map-marker-alt"></i> Bengaluru, India</li>
+        </ul>
+      </div>
+    </div>
+    <div style="text-align:center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; font-size: 12px; color: rgba(255,255,255,0.4);">
+      &copy; 2026 LiquiFi Financial Services. All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<div class="modal" id="appModal">
+  <div class="modal-box">
+    <span id="closeBtn" style="position:absolute; right:20px; top:18px; cursor:pointer; font-size:24px; color: var(--text-muted);">&times;</span>
+    <div class="modal-title">Start Your LiquiFi Journey</div>
+    <p class="modal-subtitle">Tell us what you need and we’ll guide you to the right option.</p>
+    <hr style="border:0; border-top:1px solid #e5e7eb; margin:20px 0;">
+
+    <form id="leadForm">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="name" class="form-input" placeholder="e.g. Rahul Sharma" required>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="email" class="form-input" placeholder="name@email.com" required>
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" id="phone" class="form-input" placeholder="10-digit mobile" required pattern="[0-9]{10}">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Service Needed</label>
+          <select id="service" class="form-input" required>
+            <option value="" disabled selected>Select service</option>
+            <option value="Personal Loan">Personal Loan</option>
+            <option value="Business Loan">Business Loan</option>
+            <option value="CIBIL Fix">CIBIL Fix</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>City</label>
+          <input type="text" id="city" class="form-input" placeholder="e.g. Bengaluru">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Loan Amount / Goal</label>
+        <input type="text" id="goal" class="form-input" placeholder="e.g. ₹5 lakh personal loan">
+      </div>
+
+      <div class="form-group">
+        <label>Consent</label>
+        <div style="display:flex; align-items:center; gap:10px; font-size:13px; color:var(--text-muted);">
+          <input type="checkbox" id="consent" required>
+          I agree to receive communications and loan offers from LiquiFi and its partner lenders.
+        </div>
+      </div>
+
+      <button type="submit" class="btn" style="width:100%; height:52px; margin-top:16px;">
+        Get Started <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </form>
+  </div>
+</div>
+<!-- AI BUTTON -->
+
+<div id="ai-button">
+  💬
+</div>
+
+<!-- AI CHAT WINDOW -->
+
+<div id="ai-chat">
+
+  <div id="ai-header">
+    DeepEFI AI Assistant
+    <span id="close-chat">✕</span>
+  </div>
+
+  <div id="messages">
+
+    <div class="message bot">
+      Hi 👋<br>
+      How can I help you with loans today?
+    </div>
+
+  </div>
+
+  <div id="input-area">
+
+    <input
+      type="text"
+      id="user-input"
+      placeholder="Ask about loans..."
+    >
+
+    <button id="send-btn">
+      Send
+    </button>
+
+  </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", () => {
+
+  // =========================
+  // MOBILE MENU
+  // =========================
+
+  const hamburger =
+    document.getElementById('hamburger');
+
+  const navLinks =
+    document.querySelector('.nav-links');
+
+  if(hamburger){
+
+    hamburger.addEventListener('click', () => {
+
+      hamburger.classList.toggle('active');
+
+      navLinks.classList.toggle('open');
+
+    });
+
+  }
+
+
+
+  // =========================
+  // SUPABASE CONFIG
+  // =========================
+
+  const supabaseUrl =
+    'https://dlsnboawvtwbjudkkcjc.supabase.co';
+
+  const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRsc25ib2F3dnR3Ymp1ZGtrY2pjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg2MzY4NTAsImV4cCI6MjA5NDIxMjg1MH0.HIMxkvxf-anKierEZQylWxkSnyaqvgn9WBd1twAycrI';
+
+  const client =
+    supabase.createClient(
+      supabaseUrl,
+      supabaseKey
+    );
+
+
+
+  // =========================
+  // MODAL LOGIC
+  // =========================
+
+  const modal =
+    document.getElementById('appModal');
+
+  const closeBtn =
+    document.getElementById('closeBtn');
+
+  const openButtons =
+    document.querySelectorAll('.open-modal');
+
+  const leadForm =
+    document.getElementById('leadForm');
+
+
+
+  openButtons.forEach(btn => {
+
+    btn.addEventListener('click', (e) => {
+
+      e.preventDefault();
+
+      modal.style.display = 'flex';
+
+    });
+
+  });
+
+
+
+  if(closeBtn){
+
+    closeBtn.addEventListener('click', () => {
+
+      modal.style.display = 'none';
+
+    });
+
+  }
+
+
+
+  window.addEventListener('click', (e) => {
+
+    if (e.target === modal) {
+
+      modal.style.display = 'none';
+
+    }
+
+  });
+
+
+
+  // =========================
+  // FORM SUBMIT
+  // =========================
+
+  if(leadForm){
+
+    leadForm.addEventListener(
+      'submit',
+      async (e) => {
+
+      e.preventDefault();
+
+      const name =
+        document.getElementById('name').value;
+
+      const email =
+        document.getElementById('email').value;
+
+      const phone =
+        document.getElementById('phone').value;
+
+      const service =
+        document.getElementById('service').value;
+
+      const city =
+        document.getElementById('city').value;
+
+      const goal =
+        document.getElementById('goal').value;
+
+
+
+      const { error } =
+        await client
+        .from('homepage_application')
+        .insert([
+          {
+            name,
+            email,
+            phone,
+            service,
+            city,
+            goal
+          }
+        ]);
+
+
+
+      if(error){
+
+        alert(error.message);
+
+      } else {
+
+        alert(
+          'Application Submitted Successfully!'
+        );
+
+        modal.style.display = 'none';
+
+        leadForm.reset();
+
+      }
+
+    });
+
+  }
+const SUPABASE_URL = "YOUR_SUPABASE_URL";
+    const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+    const DB_TARGET_TABLE = "loan_eligibility";
+
+    const tabApply = document.getElementById("tabApply");
+    const tabCibil = document.getElementById("tabCibil");
+    const applyUnderline = document.getElementById("applyUnderline");
+    const cibilUnderline = document.getElementById("cibilUnderline");
+
+    const loanFlowContainer = document.getElementById("loanFlowContainer");
+    const cibilFlowContainer = document.getElementById("cibilFlowContainer");
+
+    const loanStep1Panel = document.getElementById("loanStep1Panel");
+    const loanStep2Panel = document.getElementById("loanStep2Panel");
+    const loanStep3Panel = document.getElementById("loanStep3Panel");
+
+    const stepNode1 = document.getElementById("stepNode1");
+    const stepNode2 = document.getElementById("stepNode2");
+    const stepNode3 = document.getElementById("stepNode3");
+    const stepLabel1 = document.getElementById("stepLabel1");
+    const stepLabel2 = document.getElementById("stepLabel2");
+    const stepLabel3 = document.getElementById("stepLabel3");
+
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const cibilSubmitBtn = document.getElementById("cibilSubmitBtn");
+
+    const loanTypeBtns = document.querySelectorAll(".loan-type-btn");
+    const amountChipBtns = document.querySelectorAll(".amount-chip-btn");
+    const empTypeBtns = document.querySelectorAll(".emp-type-btn");
+
+    let supabaseClient = null;
+    if (SUPABASE_URL && SUPABASE_ANON_KEY && SUPABASE_URL !== "YOUR_SUPABASE_URL") {
+      supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    }
+
+    const state = {
+      tab: "apply",
+      step: 1,
+      loanType: "Personal Loan",
+      loanAmount: "₹1 Lakh",
+      fullName: "",
+      email: "",
+      panNumber: "",
+      location: "",
+      mobile: "",
+      employmentStatus: "",
+      monthlyIncome: ""
+    };
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const panRegex = /^[A-Z]{5}[0-9]{4}[A-Z]$/;
+    const nameRegex = /^[A-Za-z ]{3,}$/;
+    const locationRegex = /^[A-Za-z0-9 .,-]{2,}$/;
+
+    function setTab(tab) {
+      state.tab = tab;
+      loanFlowContainer.classList.toggle("hidden", tab !== "apply");
+      cibilFlowContainer.classList.toggle("hidden", tab !== "cibil");
+      tabApply.className = tab === "apply"
+        ? "relative pb-4 text-sm sm:text-base font-semibold text-slate-900 focus:outline-none transition-colors whitespace-nowrap"
+        : "relative pb-4 text-sm sm:text-base font-medium text-slate-400 hover:text-slate-600 focus:outline-none transition-colors whitespace-nowrap";
+      tabCibil.className = tab === "cibil"
+        ? "relative pb-4 text-sm sm:text-base font-semibold text-slate-900 focus:outline-none transition-colors whitespace-nowrap"
+        : "relative pb-4 text-sm sm:text-base font-medium text-slate-400 hover:text-slate-600 focus:outline-none transition-colors whitespace-nowrap";
+      applyUnderline.classList.toggle("hidden", tab !== "apply");
+      cibilUnderline.classList.toggle("hidden", tab !== "cibil");
+    }
+
+    function syncProgress() {
+      const steps = [
+        [stepNode1, stepLabel1, 1],
+        [stepNode2, stepLabel2, 2],
+        [stepNode3, stepLabel3, 3],
+      ];
+      steps.forEach(([node, label, index]) => {
+        if (state.step > index) {
+          node.className = "step-node completed flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold text-white";
+          node.textContent = "✓";
+          label.className = "text-xs font-semibold text-emerald-600";
+        } else if (state.step === index) {
+          node.className = "step-node active flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold text-white";
+          node.textContent = String(index);
+          label.className = "text-xs font-semibold text-blue-600";
+        } else {
+          node.className = "step-node flex h-7 w-7 items-center justify-center rounded-full bg-white border border-slate-200 text-slate-400 text-xs font-bold";
+          node.textContent = String(index);
+          label.className = "text-xs font-medium text-slate-400";
+        }
+      });
+      loanStep1Panel.classList.toggle("hidden", state.step !== 1);
+      loanStep2Panel.classList.toggle("hidden", state.step !== 2);
+      loanStep3Panel.classList.toggle("hidden", state.step !== 3);
+      prevBtn.classList.toggle("hidden", state.step === 1);
+      nextBtn.textContent = state.step === 3 ? "Submit Application →" : "Next Step →";
+    }
+
+    function clearErrors(ids) {
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.style.display = "none";
+      });
+      document.querySelectorAll(".error-border").forEach(el => el.classList.remove("error-border"));
+    }
+
+    function showError(inputId, errorId) {
+      const input = document.getElementById(inputId);
+      const error = document.getElementById(errorId);
+      if (input) input.classList.add("error-border");
+      if (error) error.style.display = "block";
+      if (input) input.focus();
+      return false;
+    }
+
+    function validateStep2() {
+      clearErrors(["fullNameError","emailError","panError","locationError","mobileError"]);
+      const name = document.getElementById("fullName").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const pan = document.getElementById("panNumber").value.trim().toUpperCase();
+      const location = document.getElementById("location").value.trim();
+      const mobile = document.getElementById("mobile").value.trim();
+
+      if (!nameRegex.test(name)) return showError("fullName", "fullNameError");
+      if (!emailRegex.test(email)) return showError("email", "emailError");
+      if (!panRegex.test(pan)) return showError("panNumber", "panError");
+      if (!locationRegex.test(location)) return showError("location", "locationError");
+      if (!/^\d{10}$/.test(mobile)) return showError("mobile", "mobileError");
+
+      state.fullName = name;
+      state.email = email;
+      state.panNumber = pan;
+      state.location = location;
+      state.mobile = mobile;
+      return true;
+    }
+
+    function validateStep3() {
+      clearErrors(["employmentError","incomeError","termsError"]);
+      const income = document.getElementById("monthlyIncome").value.trim();
+      const agreed = document.getElementById("termsAgreed").checked;
+
+      if (!state.employmentStatus) return showError("monthlyIncome", "employmentError");
+      if (!income || Number(income) <= 0) return showError("monthlyIncome", "incomeError");
+      if (!agreed) return showError("termsAgreed", "termsError");
+
+      state.monthlyIncome = income;
+      return true;
+    }
+
+    function validateCibil() {
+      clearErrors(["cibilNameError","cibilEmailError","cibilPanError","cibilLocationError","cibilMobileError","cibilIssueError"]);
+      const name = document.getElementById("cibilName").value.trim();
+      const email = document.getElementById("cibilEmail").value.trim();
+      const pan = document.getElementById("cibilPan").value.trim().toUpperCase();
+      const location = document.getElementById("cibilLocation").value.trim();
+      const mobile = document.getElementById("cibilMobile").value.trim();
+      const issue = document.getElementById("cibilIssueType").value;
+
+      if (!nameRegex.test(name)) return showError("cibilName", "cibilNameError");
+      if (!emailRegex.test(email)) return showError("cibilEmail", "cibilEmailError");
+      if (!panRegex.test(pan)) return showError("cibilPan", "cibilPanError");
+      if (!locationRegex.test(location)) return showError("cibilLocation", "cibilLocationError");
+      if (!/^\d{10}$/.test(mobile)) return showError("cibilMobile", "cibilMobileError");
+      if (!issue) return showError("cibilIssueType", "cibilIssueError");
+
+      return { name, email, pan, location, mobile, issue };
+    }
+
+    async function submitToSupabase(payload, button) {
+      if (!supabaseClient) {
+        alert("Supabase is not configured yet.\n\nPayload:\n" + JSON.stringify(payload, null, 2));
+        return true;
+      }
+
+      const original = button.textContent;
+      button.disabled = true;
+      button.textContent = "Processing...";
+
+      try {
+        const { error } = await supabaseClient.from(DB_TARGET_TABLE).insert(payload).select();
+        if (error) throw error;
+        alert("Submitted successfully.");
+        return true;
+      } catch (err) {
+        console.error(err);
+        alert(err.message || "Submission failed.");
+        return false;
+      } finally {
+        button.disabled = false;
+        button.textContent = original;
+      }
+    }
+
+    loanTypeBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.loanType = btn.dataset.value;
+        loanTypeBtns.forEach(b => {
+          const active = b === btn;
+          b.className = active
+            ? "loan-type-btn text-left p-4 rounded-2xl border border-blue-600 bg-blue-50 text-sm text-blue-700 transition-all duration-200 loan-btn-active"
+            : "loan-type-btn text-left p-4 rounded-2xl border border-slate-200 bg-white text-sm text-slate-700 hover:border-slate-300 hover:bg-slate-50 transition-all duration-200";
+        });
+      });
+    });
+
+    amountChipBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.loanAmount = btn.dataset.value;
+        amountChipBtns.forEach(b => {
+          const active = b === btn;
+          b.className = active
+            ? "amount-chip-btn rounded-full border border-blue-600 bg-blue-600 px-4 py-2 text-sm font-medium text-white transition-all chip-active"
+            : "amount-chip-btn rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 transition-all";
+        });
+      });
+    });
+
+    empTypeBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.employmentStatus = btn.dataset.value;
+        empTypeBtns.forEach(b => {
+          const active = b === btn;
+          b.className = active
+            ? "emp-type-btn p-3 text-center font-medium border border-blue-600 bg-blue-50 rounded-xl text-sm transition-all text-blue-700 loan-btn-active"
+            : "emp-type-btn p-3 text-center font-medium border border-slate-200 bg-white rounded-xl text-sm transition-all text-slate-700 hover:bg-slate-50";
+        });
+      });
+    });
+
+    document.getElementById("mobile").addEventListener("input", e => e.target.value = e.target.value.replace(/\D/g, "").slice(0, 10));
+    document.getElementById("cibilMobile").addEventListener("input", e => e.target.value = e.target.value.replace(/\D/g, "").slice(0, 10));
+    document.getElementById("monthlyIncome").addEventListener("input", e => e.target.value = e.target.value.replace(/\D/g, ""));
+    document.getElementById("panNumber").addEventListener("input", e => e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 10));
+    document.getElementById("cibilPan").addEventListener("input", e => e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 10));
+
+    tabApply.addEventListener("click", () => setTab("apply"));
+    tabCibil.addEventListener("click", () => setTab("cibil"));
+
+    prevBtn.addEventListener("click", () => {
+      if (state.step > 1) {
+        state.step -= 1;
+        syncProgress();
+      }
+    });
+
+    nextBtn.addEventListener("click", async () => {
+      if (state.step === 1) {
+        state.step = 2;
+        syncProgress();
+        return;
+      }
+
+      if (state.step === 2) {
+        if (!validateStep2()) return;
+        state.step = 3;
+        syncProgress();
+        return;
+      }
+
+      if (state.step === 3) {
+        if (!validateStep3()) return;
+
+        const payload = [{
+          tab: "Loan Application",
+          loan_type: state.loanType,
+          loan_amount: state.loanAmount,
+          full_name: state.fullName,
+          email: state.email,
+          pan_number: state.panNumber,
+          location: state.location,
+          mobile_number: state.mobile,
+          employment_status: state.employmentStatus,
+          monthly_income: Number(state.monthlyIncome),
+          created_at: new Date().toISOString()
+        }];
+
+        const ok = await submitToSupabase(payload, nextBtn);
+        if (ok) {
+          document.getElementById("loanForm").reset();
+          state.step = 1;
+          state.loanType = "Personal Loan";
+          state.loanAmount = "₹1 Lakh";
+          state.fullName = "";
+          state.email = "";
+          state.panNumber = "";
+          state.location = "";
+          state.mobile = "";
+          state.employmentStatus = "";
+          state.monthlyIncome = "";
+          loanTypeBtns[0].click();
+          amountChipBtns[0].click();
+          empTypeBtns.forEach(btn => btn.className = "emp-type-btn p-3 text-center font-medium border border-slate-200 bg-white rounded-xl text-sm transition-all text-slate-700 hover:bg-slate-50");
+          syncProgress();
+        }
+      }
+    });
+
+    document.getElementById("cibilSubmitBtn").addEventListener("click", async () => {
+      const cibil = validateCibil();
+      if (!cibil) return;
+
+      const payload = [{
+        tab: "CIBIL Dispute Fix",
+        full_name: cibil.name,
+        email: cibil.email,
+        pan_number: cibil.pan,
+        location: cibil.location,
+        mobile_number: cibil.mobile,
+        issue_profile: cibil.issue,
+        created_at: new Date().toISOString()
+      }];
+
+      const ok = await submitToSupabase(payload, cibilSubmitBtn);
+      if (ok) document.getElementById("cibilForm").reset();
+    });
+
+    loanTypeBtns[0].click();
+    amountChipBtns[0].click();
+    syncProgress();
+    setTab("apply");
+
+
+  // =========================
+  // AI CHAT
+  // =========================
+
+  const OPENROUTER_API_KEY = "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";
+
+
+
+  const aiButton =
+    document.getElementById("ai-button");
+
+  const aiChat =
+    document.getElementById("ai-chat");
+
+  const closeChat =
+    document.getElementById("close-chat");
+
+  const input =
+    document.getElementById("user-input");
+
+  const messages =
+    document.getElementById("messages");
+
+  const sendBtn =
+    document.getElementById("send-btn");
+
+
+
+  // =========================
+  // OPEN CHAT
+  // =========================
+
+  aiButton.addEventListener(
+    "click",
+    () => {
+
+    if(aiChat.style.display === "flex"){
+
+      aiChat.style.display = "none";
+
+    } else {
+
+      aiChat.style.display = "flex";
+
+    }
+
+  });
+
+
+
+  // =========================
+  // CLOSE CHAT
+  // =========================
+
+  closeChat.addEventListener(
+    "click",
+    () => {
+
+    aiChat.style.display = "none";
+
+  });
+
+
+
+  // =========================
+  // SEND MESSAGE FUNCTION
+  // =========================
+
+  async function sendMessage() {
+
+    const userText =
+      input.value.trim();
+
+    if (!userText) return;
+
+
+
+    // USER MESSAGE
+
+    const userMsg =
+      document.createElement("div");
+
+    userMsg.className =
+      "message user";
+
+    userMsg.innerHTML =
+      userText;
+
+    messages.appendChild(userMsg);
+
+    input.value = "";
+
+
+
+    // BOT MESSAGE
+
+    const botMsg =
+      document.createElement("div");
+
+    botMsg.className =
+      "message bot";
+
+    botMsg.innerHTML =
+      "Typing...";
+
+    messages.appendChild(botMsg);
+
+    messages.scrollTop =
+      messages.scrollHeight;
+
+
+
+    try {
+
+      const response =
+        await fetch(
+        "https://openrouter.ai/api/v1/chat/completions",
+        {
+
+          method: "POST",
+
+          headers: {
+
+            "Authorization":
+              `Bearer ${OPENROUTER_API_KEY}`,
+
+            "Content-Type":
+              "application/json"
+
+          },
+
+          body: JSON.stringify({
+
+            model:
+              "openai/gpt-3.5-turbo",
+
+            messages: [
+
+              {
+                role: "system",
+
+                content: `
+You are DeepEFI AI Assistant.
+
+You help users with:
+- Personal loans
+- Business loans
+- EMI
+- CIBIL score
+- Credit cards
+- Financial guidance
+
+Keep replies short and professional.
+`
+              },
+
+              {
+                role: "user",
+
+                content: userText
+              }
+
+            ]
+
+          })
+
+        }
+      );
+
+
+
+      const data =
+        await response.json();
+
+      console.log(data);
+
+
+
+      // ERROR
+
+      if(data.error){
+
+        botMsg.innerHTML =
+          "API Error: " +
+          data.error.message;
+
+        return;
+
+      }
+
+
+
+      // SUCCESS
+
+      const reply =
+        data.choices[0]
+        .message.content;
+
+      botMsg.innerHTML =
+        reply;
+
+    }
+
+    catch(error){
+
+      console.error(error);
+
+      botMsg.innerHTML =
+        "Connection failed.";
+
+    }
+
+
+
+    messages.scrollTop =
+      messages.scrollHeight;
+
+  }
+
+
+
+  // =========================
+  // SEND BUTTON CLICK
+  // =========================
+
+  sendBtn.addEventListener(
+    "click",
+    sendMessage
+  );
+
+
+
+  // =========================
+  // ENTER KEY SUPPORT
+  // =========================
+
+  input.addEventListener(
+    "keypress",
+    function(e){
+
+      if(e.key === "Enter"){
+
+        sendMessage();
+
+      }
+
+    }
+  );
+
+});
+
+</script>
+</body>
+</html>
